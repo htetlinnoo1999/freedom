@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --color-primary: #093a41;
+  --color-dark-bg: #131621;
+  --color-dark-secondary: #1e202a;
+  --color-chat-dark: #0e101a;
+  --font-main: 'Helvetica Neue 5', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-times: 'Times New Roman', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue 5';
+  src: url('/public/fonts/HelveticaNeue.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+}
+
+@theme dark {
+  --color-dark: var(--color-dark-bg);
+  --color-secondary-dark: var(--color-dark-secondary);
+  --color-chat: var(--color-chat-dark);
+  --font-geist: 'Geist', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+[data-theme='dark'] {
+  --font-main: var(--font-geist);
+}
+
+body {
+  font-family: var(--font-main);
+}
+
+.font-title {
+  font-family: var(--font-times);
+}
+
+[data-theme='dark'] .font-title {
+  font-family: inherit; /* falls back to current theme font */
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.6) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.6);
+  border-radius: 9999px;
+}
+
+[data-theme='dark'] .sidebar {
+  scrollbar-color: rgba(71, 85, 105, 0.8) transparent;
+}
+
+[data-theme='dark'] .sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.8);
+}
+
+@layer utilities {
+  [data-theme='dark'] .text-gradient {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(133, 169, 255, 1) 81%,
+      rgba(239, 99, 114, 1) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme='dark'] .sidebar-gradient {
+    background-image: linear-gradient(to top, #7b3b42 0%, rgba(123, 59, 66, 0) 30%);
+  }
+
+  .bg-blur-panel {
+    backdrop-filter: blur(4px);
+    background-color: rgba(8, 16, 27, 0.25);
+    box-shadow: 0 -4px 8px rgba(8, 16, 27, 0.25);
+  }
+}
